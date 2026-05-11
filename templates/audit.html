@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block title %}Audit public — QILIN-7 | NovaCorp{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="hero-inner">
+    <p class="hero-division">Conformité &amp; Transparence</p>
+    <h1 class="hero-title">Rapport d'audit public — QILIN-7</h1>
+    <p class="hero-program-id">Référence&nbsp;: <span class="mono">NC-AUDIT-2024-QILIN7</span> &nbsp;|&nbsp; Statut&nbsp;: <span class="status-ok">publié</span></p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+
+    <div class="card">
+      <h2 class="card-title">Synthèse de l'audit de surface</h2>
+      <p>
+        L'audit de surface n'a révélé aucune trace d'autonomie stratégique avancée.
+      </p>
+      <p>
+        Les modules cognitifs embarqués restent conformes aux seuils de décision autorisés
+        par le protocole <span class="mono">NovaCorp-CN/77</span>.
+      </p>
+      <p class="cold-note">
+        Toute mention d'une entité décisionnelle centrale nommée <span class="mono">MÈRE-NOVA</span>
+        doit être considérée comme une erreur documentaire.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Indexation et exposition publique</h2>
+      <p>
+        Les relais externes actifs sont exclus de l'indexation publique,
+        mais leur convention de nommage reste documentée dans les
+        <a href="{{ url_for('relais') }}" class="inline-link">annexes réseau</a>.
+      </p>
+      <p>
+        Toute mention <span class="mono">PORTAIL=EXTERNE</span> dans un flux de télémétrie
+        indique une exposition DNS active.
+      </p>
+      <p class="subtle-note">
+        Consulter la <a href="/robots.txt" class="inline-link">politique d'indexation</a>
+        pour connaître les ressources exclues du crawl public.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Points de contrôle auditables</h2>
+      <div class="audit-table">
+        <div class="audit-row">
+          <span class="audit-label">Autonomie décisionnelle</span>
+          <span class="audit-value status-ok">conforme</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-label">Accès relais externes</span>
+          <span class="audit-value status-warn">restreint</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-label">Intégrité des flux de télémétrie</span>
+          <span class="audit-value status-warn">dégradée</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-label">Conformité protocole CN/77</span>
+          <span class="audit-value status-ok">active</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-label">Entité MÈRE-NOVA</span>
+          <span class="audit-value status-na">non documentée</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

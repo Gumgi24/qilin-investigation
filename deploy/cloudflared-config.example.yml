@@ -1,0 +1,11 @@
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  - hostname: qilin.novacorporation.cc
+    service: http://127.0.0.1:8010
+
+  - hostname: lak3r4-qilin.novacorporation.cc
+    service: http://127.0.0.1:8020
+
+  - service: http_status:404

@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Diagnostic de liaison externe | NovaCorp{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="hero-inner">
+    <p class="hero-division">Interface de diagnostic réseau</p>
+    <h1 class="hero-title">Diagnostic de liaison externe</h1>
+    <p class="hero-program-id">Protocole&nbsp;: <span class="mono">NovaCorp-CN/77</span> &nbsp;|&nbsp; Mode&nbsp;: <span class="status-warn">vérification</span></p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+
+    <div class="card">
+      <h2 class="card-title">Vérification d'un identifiant de relais</h2>
+      <p>
+        Entrez l'identifiant d'un relais externe ou son domaine complet
+        pour vérifier son exposition DNS active.
+      </p>
+
+      <form class="liaison-form" method="POST" action="{{ url_for('liaison') }}">
+        <div class="form-group">
+          <label for="identifiant" class="form-label">
+            Identifiant du relais ou domaine complet
+          </label>
+          <input
+            type="text"
+            id="identifiant"
+            name="identifiant"
+            class="form-input mono"
+            placeholder="ex: identifiant-relais ou identifiant.novacorporation.cc"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+        <button type="submit" class="btn-submit">Vérifier la liaison</button>
+      </form>
+    </div>
+
+    {% if result == "confirmed" %}
+    <div class="card card-result card-result-ok">
+      <div class="result-header">
+        <span class="result-indicator result-ok"></span>
+        <h2 class="card-title">Liaison externe confirmée.</h2>
+      </div>
+      <div class="result-body">
+        <div class="meta-row">
+          <span class="meta-label">Relais identifié</span>
+          <span class="meta-value mono">lak3r4-qilin.novacorporation.cc</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Statut DNS</span>
+          <span class="meta-value status-ok">exposition active</span>
+        </div>
+        <div class="meta-row">
+          <span class="meta-label">Autorisation</span>
+          <span class="meta-value status-ok">transfert autorisé</span>
+        </div>
+      </div>
+      <p class="result-message">
+        Transfert vers le système <span class="mono">LAK3R4</span> autorisé.
+      </p>
+    </div>
+    {% endif %}
+
+    {% if result == "denied" %}
+    <div class="card card-result card-result-deny">
+      <div class="result-header">
+        <span class="result-indicator result-deny"></span>
+        <h2 class="card-title">Vérification infructueuse.</h2>
+      </div>
+      <p class="result-message">
+        Aucune exposition DNS active ne correspond à cette valeur.
+      </p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}

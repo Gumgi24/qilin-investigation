@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+
+{% block title %}NovaCorp — Portail documentaire QILIN{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="hero-inner">
+    <p class="hero-division">Division des Systèmes Orbitaux Cognitifs</p>
+    <h1 class="hero-title">NovaCorp — Portail documentaire QILIN</h1>
+    <p class="hero-program-id">Programme&nbsp;: <span class="mono">QILIN-7</span> &nbsp;|&nbsp; Statut&nbsp;: <span class="status-ok">opérationnel</span></p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+    <div class="card">
+      <h2 class="card-title">Présentation du programme</h2>
+      <p>
+        Bienvenue sur le portail documentaire du programme QILIN-7.
+      </p>
+      <p>
+        QILIN-7 est une infrastructure orbitale de calcul quantique dédiée à la prédiction de trajectoires,
+        à l'optimisation des constellations autonomes et à la résilience des systèmes cognitifs embarqués.
+      </p>
+      <p class="cold-note">
+        Aucune donnée classifiée n'est accessible depuis cette interface.
+      </p>
+    </div>
+
+    <div class="card-grid">
+      <div class="card card-nav">
+        <h3 class="card-title">Rapport d'audit public</h3>
+        <p>Synthèse de l'audit de surface du programme QILIN-7.</p>
+        <a href="{{ url_for('audit') }}" class="btn-link">Consulter l'audit →</a>
+      </div>
+      <div class="card card-nav">
+        <h3 class="card-title">Annexes techniques</h3>
+        <p>Architecture orbitale, synchronisation quantique, convention des relais externes.</p>
+        <a href="{{ url_for('architecture') }}" class="btn-link">Annexe I — Architecture →</a>
+        <a href="{{ url_for('synchronisation') }}" class="btn-link">Annexe II — Synchronisation →</a>
+        <a href="{{ url_for('relais') }}" class="btn-link">Annexe III — Relais →</a>
+      </div>
+      <div class="card card-nav">
+        <h3 class="card-title">Diagnostic de liaison</h3>
+        <p>Vérification d'un identifiant de relais externe.</p>
+        <a href="{{ url_for('liaison') }}" class="btn-link">Accéder au diagnostic →</a>
+      </div>
+    </div>
+
+    <div class="card card-meta">
+      <div class="meta-row">
+        <span class="meta-label">Programme</span>
+        <span class="meta-value mono">QILIN-7</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Génération</span>
+        <span class="meta-value mono">7</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Nœud orbital</span>
+        <span class="meta-value mono">orbital-node</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Protocole</span>
+        <span class="meta-value mono">NovaCorp-CN/77</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-label">Classification</span>
+        <span class="meta-value mono">public-restreint</span>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

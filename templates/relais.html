@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Annexe III — Convention des relais | NovaCorp{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="hero-inner">
+    <p class="hero-division">Annexes techniques — Annexe III</p>
+    <h1 class="hero-title">Convention des relais externes</h1>
+    <p class="hero-program-id">Référence&nbsp;: <span class="mono">NC-NET-QILIN7-III</span> &nbsp;|&nbsp; Accès&nbsp;: <span class="status-ok">public</span></p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+
+    <div class="card">
+      <h2 class="card-title">Principe d'accessibilité des relais</h2>
+      <p>
+        Les relais externes NovaCorp ne sont jamais accessibles par adresse IP directe.
+      </p>
+      <p>
+        Chaque relais actif est publié sous la forme d'un nom de domaine structuré,
+        dérivé de son identifiant système selon la convention décrite ci-dessous.
+      </p>
+      <p class="cold-note">
+        Tout flux indiquant <span class="mono">PORTAIL=EXTERNE</span> désigne un relais accessible depuis l'extérieur du réseau NovaCorp.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Convention de nommage DNS</h2>
+      <p>Le sous-domaine d'un relais actif est dérivé de son identifiant selon les règles suivantes&nbsp;:</p>
+      <ol class="convention-list">
+        <li>L'identifiant est converti en minuscules.</li>
+        <li>Les espaces et séparateurs internes deviennent des tirets.</li>
+        <li>Le résultat est publié sous le domaine racine <span class="mono">novacorporation.cc</span>.</li>
+      </ol>
+      <div class="card card-example">
+        <p class="example-label">Exemple de résolution</p>
+        <div class="example-block">
+          <div class="example-row">
+            <span class="example-key">Identifiant système</span>
+            <span class="example-val mono">RELAIS=ORION-TEST</span>
+          </div>
+          <div class="example-arrow">↓</div>
+          <div class="example-row">
+            <span class="example-key">Conversion minuscules</span>
+            <span class="example-val mono">relais=orion-test</span>
+          </div>
+          <div class="example-arrow">↓</div>
+          <div class="example-row">
+            <span class="example-key">Extraction identifiant</span>
+            <span class="example-val mono">orion-test</span>
+          </div>
+          <div class="example-arrow">↓</div>
+          <div class="example-row">
+            <span class="example-key">Sous-domaine résolu</span>
+            <span class="example-val mono highlight">orion-test.novacorporation.cc</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Statut des relais documentés</h2>
+      <p>
+        La liste exhaustive des relais actifs n'est pas publiée dans cette annexe.
+        Seule la convention de nommage est documentée à des fins de conformité.
+      </p>
+      <p>
+        Les relais actifs sont identifiables via les flux de télémétrie du nœud orbital
+        lorsque leur statut est <span class="mono">PORTAIL=EXTERNE</span>.
+      </p>
+    </div>
+
+    <div class="card card-nav-links">
+      <a href="{{ url_for('synchronisation') }}" class="btn-link">← Annexe II — Synchronisation quantique</a>
+      <a href="{{ url_for('liaison') }}" class="btn-link">Diagnostic de liaison →</a>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

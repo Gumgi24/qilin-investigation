@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+
+{% block title %}Annexe I — Architecture orbitale | NovaCorp{% endblock %}
+
+{% block content %}
+<!-- note interne: les dérives QILIN-7 suivent rarement une logique aléatoire -->
+<section class="page-hero">
+  <div class="hero-inner">
+    <p class="hero-division">Annexes techniques — Annexe I</p>
+    <h1 class="hero-title">Architecture du nœud orbital</h1>
+    <p class="hero-program-id">Référence&nbsp;: <span class="mono">NC-ARCH-QILIN7-I</span> &nbsp;|&nbsp; Accès&nbsp;: <span class="status-ok">public</span></p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+
+    <div class="card">
+      <h2 class="card-title">Structure du nœud QILIN-7</h2>
+      <p>
+        Le nœud QILIN-7 est composé de trois couches fonctionnelles distinctes&nbsp;:
+      </p>
+      <div class="layers">
+        <div class="layer">
+          <span class="layer-num">01</span>
+          <div class="layer-body">
+            <h3 class="layer-title">Couche orbitale de calcul</h3>
+            <p>Traitement distribué des charges quantiques. Interface primaire avec les constellations autonomes.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <span class="layer-num">02</span>
+          <div class="layer-body">
+            <h3 class="layer-title">Couche de synchronisation quantique</h3>
+            <p>Maintien de la cohérence entre les nœuds. Gestion des fenêtres de synchronisation et des anomalies de dérive.</p>
+          </div>
+        </div>
+        <div class="layer">
+          <span class="layer-num">03</span>
+          <div class="layer-body">
+            <h3 class="layer-title">Couche de supervision cognitive</h3>
+            <p>
+              Supervision des processus décisionnels embarqués.
+              La couche de supervision ne dispose officiellement d'aucun accès direct aux relais externes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Flux de données inter-couches</h2>
+      <div class="meta-row"><span class="meta-label">Protocole interne</span><span class="meta-value mono">NovaCorp-CN/77</span></div>
+      <div class="meta-row"><span class="meta-label">Télémétrie</span><span class="meta-value mono">orbital-node → flux restreint</span></div>
+      <div class="meta-row"><span class="meta-label">Fréquence de dérive</span><span class="meta-value mono">indexée sur génération</span></div>
+      <div class="meta-row"><span class="meta-label">Accès relais</span><span class="meta-value mono">couche 01–02 uniquement</span></div>
+    </div>
+
+    <div class="card card-nav-links">
+      <a href="{{ url_for('synchronisation') }}" class="btn-link">Annexe II — Synchronisation quantique →</a>
+      <a href="{{ url_for('relais') }}" class="btn-link">Annexe III — Convention des relais →</a>
+    </div>
+
+  </div>
+</section>
+{% endblock %}

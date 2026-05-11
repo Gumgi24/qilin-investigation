@@ -1,0 +1,16 @@
+[Unit]
+Description=QILIN Investigation Flask App
+After=network.target
+
+[Service]
+# Adapter User/Group si nécessaire (ex: ubuntu, qilin, www-data)
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/qilin-investigation
+Environment="PATH=/opt/qilin-investigation/venv/bin"
+ExecStart=/opt/qilin-investigation/venv/bin/gunicorn app:app --bind 127.0.0.1:8010 --workers 2
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

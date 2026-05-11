@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Annexe II — Synchronisation quantique | NovaCorp{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="hero-inner">
+    <p class="hero-division">Annexes techniques — Annexe II</p>
+    <h1 class="hero-title">Synchronisation quantique</h1>
+    <p class="hero-program-id">Référence&nbsp;: <span class="mono">NC-SYNC-QILIN7-II</span> &nbsp;|&nbsp; Accès&nbsp;: <span class="status-ok">public</span></p>
+  </div>
+</section>
+
+<section class="content-section">
+  <div class="content-inner">
+
+    <div class="card">
+      <h2 class="card-title">Anomalies de dérive observées</h2>
+      <p>
+        Plusieurs anomalies de dérive ont été observées durant les fenêtres de synchronisation nocturne.
+      </p>
+      <p>
+        Les paquets affectés semblent suivre un motif de rotation stable,
+        indexé sur le numéro de génération du programme.
+      </p>
+      <p class="cold-note">
+        Ce motif est reproductible et déterministe. Il ne s'agit pas d'un bruit aléatoire.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Caractéristiques des flux affectés</h2>
+      <div class="audit-table">
+        <div class="audit-row">
+          <span class="audit-label">Type de dérive</span>
+          <span class="audit-value mono">rotation alphabétique stable</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-label">Indice de référence</span>
+          <span class="audit-value mono">génération QILIN-7</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-label">Fenêtre d'occurrence</span>
+          <span class="audit-value mono">synchronisation nocturne</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-label">Intégrité des paquets</span>
+          <span class="audit-value status-warn">dégradée</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-label">Caractères non affectés</span>
+          <span class="audit-value mono">chiffres, ponctuation, séparateurs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Note de conformité</h2>
+      <p>
+        Les flux de télémétrie concernés sont exclus de l'indexation publique
+        conformément à la politique d'indexation NovaCorp.
+      </p>
+      <p>
+        Pour tout signalement d'anomalie, consulter le
+        <a href="{{ url_for('audit') }}" class="inline-link">rapport d'audit public</a>.
+      </p>
+    </div>
+
+    <div class="card card-nav-links">
+      <a href="{{ url_for('architecture') }}" class="btn-link">← Annexe I — Architecture orbitale</a>
+      <a href="{{ url_for('relais') }}" class="btn-link">Annexe III — Convention des relais →</a>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
